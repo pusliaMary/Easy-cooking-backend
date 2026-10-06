@@ -2,9 +2,8 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import 'dotenv/config'; // Автоматически загружает переменные из .env
+import 'dotenv/config';
 
-// ИСПРАВЛЕНО: Импортируем роутеры и мидлвары с обязательным указанием расширения .js
 import authRoutes from './login/routes.js';
 import routes from './recipes/routes.js';
 import { notFound, errorHandler } from './middlewares/error.middleware.js';
@@ -51,14 +50,11 @@ app.use('/uploads', express.static(path.join(import.meta.dirname, 'uploads')));
 app.use(notFound);
 app.use(errorHandler);
 
-// server.js (или index.js)
-
 const startServer = async () => {
     try {
-        // ДОБАВЛЯЕМ ОБЪЕКТ НАСТРОЕК ДЛЯ ДРАЙВЕРА
         await mongoose.connect(process.env.MONGODB_LINK, {
-            serverSelectionTimeoutMS: 5000, // Таймаут выбора сервера (5 секунд)
-            family: 4                       // Принудительно использовать IPv4 вместо IPv6
+            serverSelectionTimeoutMS: 5000,
+            family: 4
         });
         
         console.log("We are connected to Mongo successfully");
