@@ -6,13 +6,12 @@ import { saveFile, deleteFile, getPublicIdFromUrl } from '../file/upload.js';
 const parseRecipeFormData = (body, file) => {
     const recipeData = { ...body };
 
-    // JSON-строки обратно в массивы
+
     if (typeof recipeData.ingredients === 'string') recipeData.ingredients = JSON.parse(recipeData.ingredients);
     if (typeof recipeData.steps === 'string') recipeData.steps = JSON.parse(recipeData.steps);
     if (typeof recipeData.keyWords === 'string') recipeData.keyWords = JSON.parse(recipeData.keyWords);
     if (typeof recipeData.whatProtein === 'string') recipeData.whatProtein = JSON.parse(recipeData.whatProtein);
 
-    // строковые флаги в реальные Boolean
     recipeData.containsProtein = recipeData.containsProtein === 'true';
     recipeData.containsFiber = recipeData.containsFiber === 'true';
 
@@ -20,12 +19,10 @@ const parseRecipeFormData = (body, file) => {
 };
 
 export const recipeService = {
-    // 1. Получить все рецепты
     async getAllRecipes() {
         return await recipe.find();
     },
 
-    // 2. Получить один рецепт
     async getRecipeById(id) {
         const foundRecipe = await recipe.findById(id);
         if (!foundRecipe) {
@@ -34,7 +31,6 @@ export const recipeService = {
         return foundRecipe;
     },
 
-    // 3. Создать новый рецепт
     async createRecipe(body, files) {
         console.log("=== СЕРВИС: СОХРАНЕНИЕ РЕЦЕПТА ===");
         const recipeData = parseRecipeFormData(body);
@@ -50,7 +46,6 @@ export const recipeService = {
         return await recipe.create(recipeData);
     },
 
-    // 4. Отредактировать существующий рецепт
     async updateRecipe(id, body, files) {
         console.log("=== СЕРВИС: РЕДАКТИРОВАНИЕ РЕЦЕПТА ===");
         const updateData = parseRecipeFormData(body);
@@ -74,7 +69,6 @@ export const recipeService = {
         );
     },
 
-    // 5. удалить рецепт
     async removeRecipe(id) {
         const foundRecipe = await this.getRecipeById(id);
 

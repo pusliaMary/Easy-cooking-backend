@@ -46,7 +46,6 @@ const recipeSchema = new mongoose.Schema(
       },
       validate: {
         validator: function (value) {
-          // Корректно вытаскивает обновляемые поля как для создания, так и для PUT/PATCH обновлений
           const currentDoc =
             this.op === "update" || this.constructor.name === "Query"
               ? this.getUpdate()
